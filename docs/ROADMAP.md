@@ -229,3 +229,25 @@ The Bike Sharing regression adapter now converts its integer-coded calendar/weat
 - Added unit coverage for defaults, environment configuration, normalization, duplicate removal, invalid input, and middleware wiring.
 - Added docs/DEPLOYMENT.md with the supported single-instance deployment shape, persistent data directory contract, Next.js build-time API URL, TLS/reverse proxy, health/readiness checks, coordinated backups, and unauthenticated/rate-limit limitations.
 - M10 remains open pending clean-environment reproduction, final integration verification, and the final delivery report.
+
+
+## 29 November 2026 — Reproducible dependency installation (implementation)
+
+- Generated `backend/requirements.lock` from the complete resolved Python 3.12.16 environment on a clean Ubuntu GitHub Actions runner; generated `frontend/package-lock.json` with Node.js 22.23.5 / npm 10.9.9.
+- Updated backend CI to install the pinned Python snapshot and run `pip check`; updated frontend CI and browser E2E to use `npm ci`.
+- Updated setup and deployment instructions to use the committed lockfiles. The original `backend/requirements.txt` remains the range-based dependency input for intentional upgrades.
+- Python versions are pinned but distribution hashes are not recorded; hash-verified installs and dependency vulnerability scanning remain release-hardening limitations.
+- M10 remains open until lock-based CI passes, the isolated API demo is reproduced from the locked environment, final main-branch integration checks pass, and the delivery report is published.
+
+
+## 29 November 2026 — Clean-runner dependency and demo verification (measured)
+
+The committed lockfiles were validated on clean GitHub-hosted runners before merge:
+
+- Backend CI [run 46214969877](https://github.com/emtharva1047/DataSentry/actions/runs/46214969877): `pip install -r requirements.lock`, `pip check` (no broken requirements), `pytest -q` (166 passed in 9.14s), `python -m compileall -q app tests`, and `python -m scripts.run_end_to_end_demo` all passed.
+- Frontend CI [run 46214969880](https://github.com/emtharva1047/DataSentry/actions/runs/46214969880): `npm ci`, `npm run lint`, `npm run typecheck`, and `npm run build` passed.
+- Full-stack E2E [run 46214969869](https://github.com/emtharva1047/DataSentry/actions/runs/46214969869): locked backend/frontend installs, frontend static checks, production build, Chromium installation, and the browser upload-to-baseline workflow passed (1 test, 8.6s).
+
+This verifies dependency installation and the documented API demo in a clean CI environment. It does not establish deployment to a real hosting provider. The Python lock is version-pinned but not hash-verified; application authentication, authorization, rate limiting, backup/restore, and production threat-model review remain out of scope.
+
+M10 remains open for post-merge main-branch integration verification and the final delivery report.

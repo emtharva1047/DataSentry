@@ -20,11 +20,24 @@ Example:
 export DATASENTRY_DATA_DIR=/var/lib/datasentry
 export DATASENTRY_CORS_ORIGINS=https://datasentry.example.com
 cd backend
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.lock
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1
 ```
 
 The API currently uses SQLite and a local filesystem; the example is a single-instance prototype deployment, not a horizontally scalable topology.
+
+## Reproducible dependency installs
+
+The repository commits two resolved dependency files:
+
+- `backend/requirements.lock` pins the complete Python 3.12 environment resolved from the range-based `backend/requirements.txt` on an Ubuntu GitHub Actions runner.
+- `frontend/package-lock.json` records the npm dependency graph (lockfile version 3) generated with Node.js 22 / npm 10.
+
+Use `python -m pip install -r requirements.lock` for the backend and `npm ci` for the frontend. CI uses those same lockfiles; the backend job also runs `python -m pip check`. The range-based requirements file remains the human-maintained input for intentional dependency upgrades.
+
+To refresh the snapshots, use a clean Python 3.12 virtual environment, install `requirements.txt`, and regenerate `requirements.lock` with `pip freeze`; use Node.js 22 and `npm install --package-lock-only` to refresh `package-lock.json`. Review the resulting diff, then run the full backend/frontend/E2E checks before merging. Do not update lockfiles as an unreviewed routine.
+
+The Python lock pins versions but does not contain distribution hashes. It improves repeatability, not supply-chain integrity; hash-verified installs and a dependency vulnerability review remain release-hardening work.
 
 ## API CORS allowlist
 
@@ -74,7 +87,7 @@ python -m scripts.run_end_to_end_demo
 pytest -q tests/test_end_to_end_demo.py
 ```
 
-The API demo uses in-memory SQLite and temporary upload/version directories. The full browser journey remains the separate Playwright CI workflow.
+The API demo uses in-memory SQLite and temporary upload/version directories. Backend CI executes the CLI command after the full pytest suite; the full browser journey remains the separate Playwright CI workflow.
 
 ## Backups and recovery
 
@@ -91,7 +104,7 @@ Before considering a deployment suitable for real users, the following remain re
 - Automated, coordinated backups and a tested restore procedure.
 - Centralized logs, metrics, alerting, disk-space monitoring, and retention policy.
 - A production database/storage architecture if multiple API instances or higher write concurrency are needed.
-- Dependency vulnerability review and a repeatable lockfile/dependency pinning strategy for Python.
+- Dependency vulnerability review and hash-verified Python package artifacts; the current Python lock pins versions but not distribution hashes.
 - A deployment-specific threat model and security review.
 
 The current prototype is suitable for controlled evaluation and demonstration in a trusted environment. Passing CI and browser tests does not establish production readiness, high availability, regulatory compliance, or security against hostile uploads/users.
