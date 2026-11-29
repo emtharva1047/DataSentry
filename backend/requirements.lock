@@ -1,3 +1,6 @@
+# Generated 2026-11-29 on ubuntu-latest with Python 3.12.16 after resolving backend/requirements.txt.
+# Exact version pins for clean CI installs; package distribution hashes are not recorded.
+# Refresh in a clean Python 3.12 environment with: pip install -r requirements.txt && pip freeze > requirements.lock.
 agent-detector==2.0.0
 annotated-doc==0.0.7
 annotated-types==0.8.0

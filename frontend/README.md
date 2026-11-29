@@ -16,7 +16,7 @@ In one terminal, start the backend:
 cd backend
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements.lock
 $env:PYTHONPATH = "."
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
@@ -26,7 +26,7 @@ In a second terminal, start the frontend:
 ```powershell
 cd frontend
 Copy-Item .env.example .env.local
-npm install
+npm ci
 npm run dev
 ```
 

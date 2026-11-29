@@ -8,7 +8,7 @@ DataSentry is a research-oriented full-stack application that profiles tabular d
 
 ## Deployment posture
 
-The current prototype is intended for a trusted, single-instance environment. API CORS origins are explicitly configurable with `DATASENTRY_CORS_ORIGINS`; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for persistent SQLite/upload storage, build-time frontend API configuration, TLS/reverse-proxy guidance, health checks, backup considerations, and limitations. **CORS is not authentication:** the application has no user authentication or rate limiting and must not be exposed directly to an untrusted public network.
+The current prototype is intended for a trusted, single-instance environment. Python dependencies are version-pinned in `backend/requirements.lock`, and the frontend commits `frontend/package-lock.json`; CI installs from these snapshots with `pip install -r requirements.lock` and `npm ci`. The Python lock does not include package hashes. API CORS origins are explicitly configurable with `DATASENTRY_CORS_ORIGINS`; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for persistent SQLite/upload storage, build-time frontend API configuration, TLS/reverse-proxy guidance, health checks, backup considerations, and limitations. **CORS is not authentication:** the application has no user authentication or rate limiting and must not be exposed directly to an untrusted public network.
 
 ## Current capabilities
 
@@ -208,7 +208,7 @@ Run the backend and frontend in separate terminals.
 cd backend
 py -3.12 -m venv .venv
 .\\.venv\\Scripts\\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements.lock
 $env:PYTHONPATH = "."
 pytest -q
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
@@ -219,7 +219,7 @@ python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```powershell
 cd frontend
 Copy-Item .env.example .env.local
-npm install
+npm ci
 npm run dev
 ```
 
