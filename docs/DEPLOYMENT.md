@@ -87,7 +87,7 @@ python -m scripts.run_end_to_end_demo
 pytest -q tests/test_end_to_end_demo.py
 ```
 
-The API demo uses in-memory SQLite and temporary upload/version directories. The full browser journey remains the separate Playwright CI workflow.
+The API demo uses in-memory SQLite and temporary upload/version directories. Backend CI executes the CLI command after the full pytest suite; the full browser journey remains the separate Playwright CI workflow.
 
 ## Backups and recovery
 

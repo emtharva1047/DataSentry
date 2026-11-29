@@ -43,3 +43,6 @@ jobs:
       - name: Compile backend modules
         working-directory: backend
         run: python -m compileall -q app tests
+      - name: Run isolated API demo
+        working-directory: backend
+        run: python -m scripts.run_end_to_end_demo
