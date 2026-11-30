@@ -354,3 +354,12 @@ The measured experiments and cross-study interpretation are consolidated in [RES
 Bike Sharing regression seeds vary corruption positions on a fixed chronological holdout. The separate three-window rolling-origin standard deviation measures temporal-window dispersion only; it is not seed uncertainty or a confidence interval. The `tracemalloc` metric is a Python allocation proxy, not total process memory.
 
 **M9 disposition:** all planned prototype detector, multi-seed, downstream-corruption, and clean-baseline temporal-window experiments have been executed and documented. Questions 2 and 4 remain explicitly unresolved. **M10 remains open** for deployment/known-limitations review, clean-environment setup and demo verification, final integration checks, and the delivery report.
+
+
+## 30 November 2026 — Final prototype delivery decision
+
+The final implementation, research evidence, reproducibility instructions, and operational limitations are consolidated in [FINAL_DELIVERY_REPORT.md](FINAL_DELIVERY_REPORT.md). The 30-day objective is met as a runnable, tested research prototype: the main-branch backend suite (166 tests), clean locked dependency installation, isolated API demo, frontend lint/typecheck/production build, and full-stack Chromium upload-to-baseline workflow all passed on the assessed main commit e39c1a6.
+
+M9's planned prototype experiments and synthesis are complete for the declared synthetic protocols and two public references. Research question 2 (hybrid-versus-individual detector ablation) and research question 4 (controlled dataset-size/runtime scaling) remain unresolved scope cuts. Research question 3 is only partially answered; measured cleaning effects are mixed and do not support a universal benefit claim.
+
+M10 is complete for trusted-environment research-prototype delivery. This does not establish a real hosting-provider deployment, production security, high availability, or broad real-world detector validity. Application authentication/authorization, tenant isolation, rate limiting, coordinated backup/restore, vulnerability review, and hash-verified Python dependencies remain required before any untrusted public deployment.
