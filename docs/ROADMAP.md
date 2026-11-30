@@ -251,3 +251,11 @@ The committed lockfiles were validated on clean GitHub-hosted runners before mer
 This verifies dependency installation and the documented API demo in a clean CI environment. It does not establish deployment to a real hosting provider. The Python lock is version-pinned but not hash-verified; application authentication, authorization, rate limiting, backup/restore, and production threat-model review remain out of scope.
 
 M10 remains open for post-merge main-branch integration verification and the final delivery report.
+
+
+## 30 November 2026 — Final prototype delivery
+
+- Added docs/FINAL_DELIVERY_REPORT.md with a consolidated delivery decision, verified main-branch CI evidence, application capabilities, research methods/findings, provenance, explicit scope cuts, and security/operational limitations.
+- Updated the root README with the final prototype status and direct report link.
+- Reconciled ROADMAP.md and this daily log: M10 is complete for a trusted-environment research prototype, while M4 interactive schema-authoring UI remains deferred and research questions 2/4 remain unresolved.
+- Main commit e39c1a6 was independently rechecked: 166 backend tests passed; pip check, compileall, API demo, frontend lint/typecheck/build, and Chromium E2E all passed. The project is not production-ready.
